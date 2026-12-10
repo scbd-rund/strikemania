@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1221">
+  <meta name="robots" content="index,follow">
+  <title>Verifikasi Usia 18+</title>
+  <style>
+    :root{color-scheme:dark;--cyan:#28e1e4;--blue:#48b9ed;--muted:#b8c4d3}
+    *{box-sizing:border-box}
+    html{min-height:100%;background:#0a1221}
+    body{min-height:100svh;margin:0;display:grid;place-items:center;padding:70px 20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f4f7fc;background:radial-gradient(ellipse at 15% 18%,#14344b 0%,transparent 48%),radial-gradient(ellipse at 82% 90%,#261938 0%,transparent 40%),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px),#0a101c;background-size:auto,auto,83px 83px,83px 83px,auto}
+    .card{position:relative;width:min(100%,770px);padding:63px 57px 46px;border:1px solid #2c4253;border-radius:39px;background:linear-gradient(142deg,rgba(21,36,57,.97),rgba(17,19,35,.97));box-shadow:0 24px 70px #0007,0 0 0 2px #1b35442e}
+    .age-bubble{position:absolute;right:36px;top:-26px;width:99px;height:99px;border:6px solid #07121d;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#25e7de,#4fb6f6);color:#071522;font-size:28px;font-weight:850;box-shadow:0 12px 35px #14cddd45}
+    .pill{display:inline-flex;align-items:center;gap:12px;max-width:calc(100% - 40px);padding:13px 23px;border-radius:40px;border:1px solid #217c84;background:#173b48;color:#32e3e0;font-size:20px;font-weight:750;box-shadow:0 0 25px #1bd7d314}
+    .dot{width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);flex:none}
+    h1{font-size:clamp(32px,5.2vw,47px);line-height:1.12;margin:42px 0 17px;letter-spacing:-1.4px;color:#36e1e9}
+    .description{font-size:clamp(17px,2.8vw,25px);line-height:1.62;color:#c2ccd9;margin:0 0 27px}
+    .policy{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 39px;margin:24px 0 38px;color:#a6b5c5;font-size:19px}
+    .policy a{color:inherit;text-decoration:none;border-bottom:1px dashed #748699}
+    button{font:inherit;cursor:pointer;width:100%;min-height:87px;border-radius:23px;font-size:clamp(19px,3vw,27px);font-weight:800;transition:transform .15s,filter .15s}
+    button:active{transform:scale(.99)}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+    .accept{border:0;color:#051320;background:linear-gradient(105deg,#20e8dc,#48b7ec);box-shadow:0 13px 32px #18d5df22}
+    .accept:hover{filter:brightness(1.08)}
+    .decline{margin-top:17px;border:2px solid #526070;color:#f1f4fb;background:linear-gradient(140deg,#1b303b80,#171525a0)}
+    .divider{display:flex;align-items:center;gap:18px;margin:30px 0 20px;color:#a6b5c5;font-size:19px}.divider:before,.divider:after{content:"";height:1px;background:#394556;flex:1}
+    .direct{display:block;text-align:center;color:#9baaba;font-size:19px;text-decoration:none;border-bottom:1px dashed #435065;padding:4px 0 10px;width:max-content;max-width:100%;margin:0 auto}.direct:hover{color:white}
+    .trust{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:34px auto 0}.trust span{border:1px solid #344255;background:#ffffff07;border-radius:50px;padding:8px 15px;color:#a4b2c2;font-size:14px}
+    footer{text-align:center;margin-top:24px;color:#748295;font-size:15px}
+    .overlay{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:20px;background:#06101bc7;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.overlay.visible{display:flex}
+    .modal{width:min(100%,730px);border:1px solid #344256;border-radius:37px;background:linear-gradient(145deg,#152439,#101728);padding:54px 24px 45px;text-align:center;box-shadow:0 24px 70px #0009}
+    .check{display:grid;place-items:center;width:86px;height:86px;margin:auto;border-radius:50%;background:linear-gradient(140deg,#24e6e0,#43b4f0);color:#081624;font-size:54px;font-weight:900}
+    .modal h2{font-size:clamp(25px,4vw,35px);margin:27px 0 11px}.modal p{font-size:clamp(17px,2.7vw,24px);color:#b8c7d7;margin:0}
+    .spinner{width:78px;height:78px;border-radius:50%;border:6px solid #17444d;border-top-color:#2de6e2;border-right-color:#2de6e2;animation:spin .85s linear infinite;margin:32px auto 0}@keyframes spin{to{transform:rotate(360deg)}}
+    .denied{display:none;margin-top:20px;padding:17px;border-radius:14px;background:#5b263033;border:1px solid #a95365;color:#ffdce4;text-align:center;font-size:16px}
+    @media(max-width:600px){body{padding:68px 15px}.card{padding:53px 28px 35px;border-radius:30px}.age-bubble{width:80px;height:80px;right:20px;top:-29px;font-size:24px}.pill{font-size:14px;padding:11px 14px}.dot{width:9px;height:9px}h1{margin-top:37px}.policy{font-size:14px;gap:14px 24px;margin:20px 0 30px}button{min-height:67px;border-radius:17px}.divider{font-size:15px;margin:24px 0 15px}.direct{font-size:15px}.trust span{font-size:11px;padding:7px 11px}.trust{margin-top:27px}footer{font-size:12px}.modal{padding:43px 20px;border-radius:28px}.spinner{width:64px;height:64px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="age-bubble" aria-label="18 tahun ke atas">18+</div>
+    <div class="pill"><span class="dot" aria-hidden="true"></span>Verifikasi Usia</div>
+    <h1>Verifikasi Usia</h1>
+    <p class="description">Konten ini hanya untuk pengunjung usia 18 tahun ke atas. Konfirmasi usia Anda untuk melanjutkan ke halaman tujuan.</p>
+    <nav class="policy" aria-label="Informasi kebijakan">
+      <!-- Ganti tanda # dengan URL halaman kebijakan Anda sebelum dipublikasikan. -->
+      <a href="#" id="terms">Syarat &amp; Ketentuan</a>
+      <a href="#" id="privacy">Kebijakan Privasi</a>
+    </nav>
+    <button class="accept" id="accept" type="button">Saya 18 tahun ke atas →</button>
+    <button class="decline" id="decline" type="button">Saya di bawah 18 tahun</button>
+    <p class="denied" id="denied" role="alert">Maaf, halaman tujuan hanya tersedia untuk pengunjung berusia 18 tahun ke atas.</p>
+    <div class="divider">atau</div>
+    <a class="direct" href="#" id="direct">↗ Buka link langsung (setelah konfirmasi 18+)</a>
+    <div class="trust"><span>♧ Koneksi HTTPS</span><span>↪ Redirect Otomatis</span><span>◉ Konfirmasi Usia</span></div>
+    <footer>© <span id="year"></span> • Akses untuk 18+</footer>
+  </main>
+  <div class="overlay" id="overlay" role="status" aria-live="polite" aria-hidden="true">
+    <section class="modal"><div class="check" aria-hidden="true">✓</div><h2>Verifikasi berhasil</h2><p>Mengarahkan ke halaman tujuan...</p><div class="spinner" aria-label="Memuat"></div></section>
+  </div>
+  <script>
+    'use strict';
+    const DESTINATION = 'https://strikemania.site/doyanads';
+    const overlay = document.getElementById('overlay');
+    const accept = document.getElementById('accept');
+    const decline = document.getElementById('decline');
+    const denied = document.getElementById('denied');
+    const direct = document.getElementById('direct');
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function proceed() {
+      denied.style.display = 'none';
+      overlay.classList.add('visible');
+      overlay.setAttribute('aria-hidden', 'false');
+      accept.disabled = true;
+      setTimeout(() => window.location.replace(DESTINATION), 1800);
+    }
+    accept.addEventListener('click', proceed);
+    decline.addEventListener('click', () => {
+      denied.style.display = 'block';
+      accept.disabled = true;
+      direct.setAttribute('aria-disabled','true');
+      direct.style.pointerEvents = 'none';
+    });
+    direct.addEventListener('click', event => {
+      event.preventDefault();
+      if (!accept.disabled) proceed();
+    });
+    for (const id of ['terms','privacy']) {
+      document.getElementById(id).addEventListener('click', event => {
+        if (event.currentTarget.getAttribute('href') === '#') {
+          event.preventDefault();
+          alert('Tambahkan URL halaman kebijakan pada file index.html sebelum dipublikasikan.');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
